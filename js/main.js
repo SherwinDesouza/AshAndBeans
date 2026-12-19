@@ -352,8 +352,6 @@
               <h2>${cat.displayTitle || cat.title}</h2>
               <div class="cat-banner-ribbon">
                 <span>${cat.tagline || ''}</span>
-                <span class="cat-banner-sep" aria-hidden="true">&middot;</span>
-                <span>${items.length} Items</span>
               </div>
             </div>
             <img src="${cat.rightCutout}" alt="" class="cat-cutout cat-cutout-right" aria-hidden="true" />
