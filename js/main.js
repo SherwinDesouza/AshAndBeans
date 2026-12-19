@@ -256,9 +256,8 @@
     setTimeout(() => menuSearchInput.focus({ preventScroll: true }), 420);
   }
 
-  document.getElementById('jumpToSearchHeaderBtn').addEventListener('click', scrollToSearch);
-  document.getElementById('fabSearchBtn').addEventListener('click', scrollToSearch);
-  document.getElementById('fabTopBtn').addEventListener('click', () => {
+  document.getElementById('fabSearchBtn')?.addEventListener('click', scrollToSearch);
+  document.getElementById('fabTopBtn')?.addEventListener('click', () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 
@@ -279,7 +278,7 @@
              <span>${qty}</span>
              <button type="button" data-card-inc="${item.id}" aria-label="Increase quantity">+</button>
            </div>`
-        : `<button type="button" class="food-add-btn" data-card-add="${item.id}" data-stop-open>Add To Cart</button>`;
+        : `<button type="button" class="food-add-btn" data-card-add="${item.id}" data-stop-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>Add To Cart</button>`;
 
     return `
       <article class="food-card" data-open-item="${item.id}" tabindex="0" role="button" aria-label="Customize ${item.name}">
