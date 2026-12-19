@@ -10,45 +10,44 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/tokens.css" />
-  <link rel="stylesheet" href="css/styles.css?v=6" />
+  <link rel="stylesheet" href="css/styles.css?v=7" />
 </head>
 <body>
   <!-- =====================================================================
-       DARK ROASTERY HEADER (Inline Brand Lockup + Order Info + Cart CTA)
+       TOP ORDERING HEADER (Hardee's PK / Order Howdy Signature Architecture)
        ===================================================================== -->
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
-      <!-- Left: Inline Brand Crest & Wordmark (No Overhanging Medallion) -->
-      <a href="#top" class="brand-lockup" aria-label="Ash & Beans Home">
-        <img src="assets/images/logo-emblem.png" alt="Ash & Beans" class="brand-seal" />
-        <div class="brand-text">
-          <strong>Ash &amp; Beans</strong>
-          <span>Coffee &middot; Grill &middot; Lounge</span>
-        </div>
-      </a>
-
-      <!-- Center: Subtle Order Mode & Hotline Strip -->
-      <div class="header-meta">
-        <button class="meta-location-btn" id="openLocationModalBtn" aria-label="Change delivery or pickup location">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          <span class="meta-mode-text">
+      <!-- Left: Delivery/Pick-Up Selector + Support Hotline -->
+      <div class="header-left">
+        <button class="order-mode-btn" id="openLocationModalBtn" aria-label="Change delivery or pickup location">
+          <span class="om-icon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </span>
+          <span class="om-copy">
             <small id="headerOrderModeLabel">Delivery to</small>
             <strong id="headerLocationLabel">Lalazar, Rawalpindi</strong>
           </span>
-          <svg class="meta-caret" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          <svg class="om-caret" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
 
-        <span class="meta-divider" aria-hidden="true"></span>
-
-        <a href="tel:0515122164" class="meta-phone-link">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-          <span>051-5122164</span>
+        <a href="tel:0515122164" class="header-support-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>
+            <small>Call for Order</small>
+            <strong>051-5122164</strong>
+          </span>
         </a>
       </div>
 
-      <!-- Right: Hot Combos + Cart Button with Outside Top-Right Count Badge -->
+      <!-- Center: Overlapping Circular Ash & Beans Medallion -->
+      <a href="#top" class="header-logo-medallion" aria-label="Ash & Beans Home">
+        <img src="assets/images/logo-emblem.png" alt="Ash & Beans Coffee, Tea & Tobacco" />
+      </a>
+
+      <!-- Right: Hot Combos + Cart Button -->
       <div class="header-right">
-        <a href="#cat-combos" class="header-deals-link">Combos</a>
+        <a href="#cat-combos" class="header-deals-btn">Hot Combos</a>
         <button class="header-cart-btn" id="headerCartBtn" aria-label="Open your cart">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
           <span class="header-cart-label">Add To Cart</span>
@@ -58,74 +57,84 @@
     </div>
   </header>
 
+  <!-- =====================================================================
+       STICKY SCROLL-SPY CATEGORY BAR (Pins on Scroll)
+       ===================================================================== -->
+  <nav class="sticky-cat-bar" id="stickyCatBar" aria-label="Menu Categories">
+    <div class="container sticky-cat-inner">
+      <div class="sticky-cat-track" id="stickyCatTrack">
+        <!-- Populated from js/menu-data.js -->
+      </div>
+    </div>
+  </nav>
+
   <main id="top">
     <!-- =====================================================================
-         EDITORIAL SPLIT HERO SHOWCASE (Ash & Beans Original)
+         HERO PROMO CAROUSEL (Howdy.pk Drama x Hardee's PK Food-First Punch)
          ===================================================================== -->
-    <section class="hero-stage" aria-label="Featured Food Showcase">
+    <section class="hero-carousel" aria-label="Featured Food Banners">
       <div class="hero-slides" id="heroSlides">
         <!-- Slide 1: Full Ash & Beans Feast -->
-        <article class="hero-slide active">
-          <div class="container hero-split-grid">
-            <div class="hero-copy">
-              <span class="hero-kicker">LALAZAR, RAWALPINDI &middot; FLAME GRILL &amp; ROASTERY</span>
-              <h1 class="hero-heading">Smashed. Brewed.<br />Served Hot.</h1>
-              <p class="hero-sub">Gourmet smashed burgers, loaded laffa shawarmas, creamy artisan pastas, crispy wings &amp; freshly roasted coffee.</p>
-              <div class="hero-actions">
-                <a href="#cat-burgers" class="hero-btn-primary">Order Now &rarr;</a>
-                <a href="#cat-combos" class="hero-btn-ghost">Explore Combos</a>
-              </div>
-            </div>
-            <div class="hero-media-frame">
-              <img src="assets/images/dark-feast-promo.jpg" alt="Ash & Beans overhead feast with double smash burger, shawarma wrap, creamy pasta, glazed wings and espresso" />
+        <article class="hero-slide active" style="--slide-bg:#120f0c;">
+          <img src="assets/images/dark-feast-promo.jpg" alt="Ash & Beans feast with double smash burger, chicken shawarma, creamy pasta, crispy wings and espresso" class="hero-slide-bg" />
+          <div class="hero-slide-scrim"></div>
+          <div class="container hero-slide-content">
+            <span class="hero-kicker">ASH &amp; BEANS &middot; LALAZAR, RAWALPINDI</span>
+            <h1 class="hero-heading">SMASHED. BREWED.<br />SERVED HOT.</h1>
+            <p class="hero-sub">Gourmet burgers, loaded laffa shawarmas, creamy pastas, crispy wings &amp; house-roasted coffee.</p>
+            <div class="hero-actions">
+              <a href="#cat-burgers" class="hero-btn-primary">Order Now &rarr;</a>
+              <a href="#cat-combos" class="hero-btn-ghost">See Combos</a>
             </div>
           </div>
         </article>
 
-        <!-- Slide 2: Paris Stack Signature -->
-        <article class="hero-slide">
-          <div class="container hero-split-grid">
-            <div class="hero-copy">
+        <!-- Slide 2: Paris Stack Croissant Burger -->
+        <article class="hero-slide" style="--slide-bg:#1c140e;">
+          <div class="hero-slide-radial"></div>
+          <div class="container hero-slide-split">
+            <div class="hero-slide-content">
               <span class="hero-kicker">HOUSE SIGNATURE &middot; RS. 849</span>
-              <h2 class="hero-heading">The Paris Stack<br />Croissant Burger.</h2>
-              <p class="hero-sub">Flame-grilled beef patty tucked inside a flaky butter croissant with sunny-side-up egg, melted cheddar &amp; smoky BBQ mayo.</p>
+              <h2 class="hero-heading">THE PARIS<br />STACK BURGER</h2>
+              <p class="hero-sub">Flame-grilled beef patty inside a flaky butter croissant with sunny-side-up egg, cheddar &amp; smoky BBQ mayo.</p>
               <div class="hero-actions">
                 <button class="hero-btn-primary" data-quick-open="paris-stack">Order Paris Stack &rarr;</button>
                 <a href="#cat-burgers" class="hero-btn-ghost">All Burgers</a>
               </div>
             </div>
-            <div class="hero-media-frame is-cutout">
+            <div class="hero-slide-cutout">
               <img src="assets/images/burger-paris-stack.png" alt="Paris Stack Croissant Burger" />
             </div>
           </div>
         </article>
 
-        <!-- Slide 3: Roastery Coffee -->
-        <article class="hero-slide">
-          <div class="container hero-split-grid">
-            <div class="hero-copy">
-              <span class="hero-kicker">FRESHLY GROUND DAILY &middot; FROM RS. 249</span>
-              <h2 class="hero-heading">Best Coffee<br />In Town.</h2>
-              <p class="hero-sub">Velvet Latte, Classic Cappuccino, Choco-Cream Mocha &amp; Belgian Hot Chocolate poured rich and smooth.</p>
-              <div class="hero-actions">
-                <a href="#cat-coffee" class="hero-btn-primary">Order Coffee &rarr;</a>
-                <button class="hero-btn-ghost" data-quick-open="signature-coffee">Pick Your Cup</button>
-              </div>
-            </div>
-            <div class="hero-media-frame">
-              <img src="assets/images/coffee-beans-roast.jpg" alt="Artisan roasted coffee beans and golden espresso crema pour" />
+        <!-- Slide 3: Specialty Coffee Roastery -->
+        <article class="hero-slide" style="--slide-bg:#150f0b;">
+          <img src="assets/images/coffee-beans-roast.jpg" alt="Freshly roasted artisan espresso extracting golden crema" class="hero-slide-bg" />
+          <div class="hero-slide-scrim"></div>
+          <div class="container hero-slide-content">
+            <span class="hero-kicker">FRESHLY GROUND &middot; FROM RS. 249</span>
+            <h2 class="hero-heading">BEST COFFEE<br />IN TOWN.</h2>
+            <p class="hero-sub">Velvet Latte, Classic Cappuccino, Choco-Cream Mocha &amp; Rich Belgian Hot Chocolate brewed to order.</p>
+            <div class="hero-actions">
+              <a href="#cat-coffee" class="hero-btn-primary">Order Coffee &rarr;</a>
+              <button class="hero-btn-ghost" data-quick-open="signature-coffee">Pick Your Cup</button>
             </div>
           </div>
         </article>
       </div>
 
-      <!-- Minimal Editorial Numbered Slide Switcher (01 / 02 / 03) -->
-      <div class="container hero-pager-row">
-        <div class="hero-pager" id="heroDots" role="tablist" aria-label="Choose featured dish">
-          <button class="hero-page-btn active" data-hero-dot="0"><span>01</span> The Feast</button>
-          <button class="hero-page-btn" data-hero-dot="1"><span>02</span> Paris Stack</button>
-          <button class="hero-page-btn" data-hero-dot="2"><span>03</span> Roastery</button>
-        </div>
+      <!-- Subtle Carousel Controls -->
+      <button class="hero-arrow hero-prev" id="heroPrev" aria-label="Previous banner">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <button class="hero-arrow hero-next" id="heroNext" aria-label="Next banner">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <div class="hero-dots" id="heroDots" role="tablist" aria-label="Choose hero banner">
+        <button class="hero-dot active" data-hero-dot="0" aria-label="Banner 1"></button>
+        <button class="hero-dot" data-hero-dot="1" aria-label="Banner 2"></button>
+        <button class="hero-dot" data-hero-dot="2" aria-label="Banner 3"></button>
       </div>
     </section>
 
@@ -197,28 +206,34 @@
     </div>
 
     <!-- =====================================================================
-         EDITORIAL MENU NAVIGATION BAR (Morphs to Names-Only Sticky on Scroll)
+         CATEGORY EXPLORER + INLINE LIVE SEARCH (Hardee's / Order Howdy Box)
          ===================================================================== -->
-    <div class="menu-nav-sentinel" id="menuNavSentinel" aria-hidden="true"></div>
-    <nav class="menu-command-bar" id="menuCommandBar" aria-label="Menu Categories & Search">
-      <div class="container menu-command-inner">
-        <div class="menu-cat-rail" id="menuCatRail">
-          <!-- Populated from js/menu-data.js -->
-        </div>
+    <section class="explorer-section" id="explorerSection">
+      <div class="container">
+        <div class="explorer-box">
+          <div class="explorer-head">
+            <h2>Explore The Menu</h2>
+            <span class="explorer-note">Tap any item to customize &amp; add to cart</span>
+          </div>
 
-        <div class="menu-search-field" id="searchAnchor">
-          <svg class="menu-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input type="search" id="menuSearchInput" class="menu-search-input" placeholder="Search dishes..." autocomplete="off" aria-label="Search menu items" />
-          <button class="menu-search-clear" id="menuSearchClear" aria-label="Clear search">&times;</button>
+          <div class="cat-thumb-rail" id="catThumbRail">
+            <!-- Populated from js/menu-data.js -->
+          </div>
+
+          <div class="inline-search-wrap" id="searchAnchor">
+            <svg class="inline-search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="menuSearchInput" class="inline-search-input" placeholder="Search for Beef Smash..." autocomplete="off" aria-label="Search menu items" />
+            <button class="inline-search-clear" id="menuSearchClear" aria-label="Clear search">&times;</button>
+          </div>
         </div>
       </div>
-    </nav>
+    </section>
 
     <!-- =====================================================================
-         ALL STACKED FOOD SECTIONS (100% Pure Food Ordering)
+         ALL STACKED FOOD SECTIONS (100% Pure Food Ordering — Zero Fluff)
          ===================================================================== -->
     <section class="menu-sections-wrap" id="menuSectionsWrap" aria-live="polite">
-      <!-- Dynamically rendered category sections & responsive food grids -->
+      <!-- Dynamically rendered category sections & 4-col desktop / 2-col mobile food grids -->
     </section>
   </main>
 
@@ -228,6 +243,7 @@
   <footer class="site-footer">
     <div class="footer-main">
       <div class="container footer-grid">
+        <!-- Brand Column -->
         <div class="footer-brand-col">
           <div class="footer-brand-head">
             <img src="assets/images/logo-emblem.png" alt="Ash & Beans Seal" class="footer-seal" />
@@ -250,6 +266,7 @@
           </div>
         </div>
 
+        <!-- Menu Links Column -->
         <div class="footer-col">
           <h4>Menu</h4>
           <ul class="footer-links">
@@ -262,6 +279,7 @@
           </ul>
         </div>
 
+        <!-- Contact & Location Column -->
         <div class="footer-col">
           <h4>Visit &amp; Order</h4>
           <ul class="footer-contact-list">
@@ -276,6 +294,7 @@
           </ul>
         </div>
 
+        <!-- Opening Hours Column -->
         <div class="footer-col">
           <h4>Opening Hours</h4>
           <ul class="footer-hours">
@@ -295,12 +314,21 @@
     </div>
   </footer>
 
-  <!-- Minimal Back-to-Top Button -->
-  <button class="back-top-btn" id="fabTopBtn" aria-label="Back to top" title="Back to Top">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="18 15 12 9 6 15"/></svg>
-  </button>
+  <!-- =====================================================================
+       FLOATING UTILITY FABS (Search & Scroll-to-Top like Hardee's / Howdy)
+       ===================================================================== -->
+  <div class="floating-fabs" id="floatingFabs">
+    <button class="fab-btn" id="fabSearchBtn" aria-label="Scroll to search" title="Search Menu">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    </button>
+    <button class="fab-btn" id="fabTopBtn" aria-label="Back to top" title="Back to Top">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.7"><polyline points="18 15 12 9 6 15"/></svg>
+    </button>
+  </div>
 
-  <!-- Corner Cart Summary Dock (Right-Anchored Desktop / Full-Width Mobile) -->
+  <!-- =====================================================================
+       FLOATING BOTTOM "VIEW CART" BAR (Hardee's / Howdy Signature)
+       ===================================================================== -->
   <button class="floating-cart-bar" id="floatingCartBar" aria-label="View Cart">
     <span class="fcb-left">
       <span class="fcb-count" id="fcbCount">0</span>
@@ -346,7 +374,7 @@
   </div>
 
   <!-- =====================================================================
-       SPLIT PRODUCT CUSTOMIZATION MODAL
+       SPLIT PRODUCT CUSTOMIZATION MODAL (Howdy / Hardee's Style)
        ===================================================================== -->
   <div class="modal-backdrop" id="productModal" role="dialog" aria-modal="true" aria-label="Customize Menu Item">
     <div class="product-dialog">
@@ -364,6 +392,7 @@
             </div>
             <p class="pd-desc" id="pdDesc"></p>
 
+            <!-- Required Variants -->
             <div class="pd-group" id="pdVariantGroup">
               <div class="pd-group-head">
                 <h4 id="pdVariantHeading">Choose Option</h4>
@@ -372,6 +401,7 @@
               <div class="pd-options-list" id="pdVariantsList"></div>
             </div>
 
+            <!-- Optional Add-Ons -->
             <div class="pd-group" id="pdAddonGroup">
               <div class="pd-group-head">
                 <h4>Make It Better (Optional)</h4>
@@ -380,6 +410,7 @@
               <div class="pd-options-list" id="pdAddonsList"></div>
             </div>
 
+            <!-- Special Instructions -->
             <div class="pd-group">
               <div class="pd-group-head">
                 <h4>Special Instructions</h4>
@@ -389,6 +420,7 @@
             </div>
           </div>
 
+          <!-- Sticky Modal Footer -->
           <div class="pd-footer">
             <div class="pd-stepper">
               <button type="button" id="pdQtyMinus" aria-label="Decrease quantity">&minus;</button>
@@ -406,7 +438,7 @@
   </div>
 
   <!-- =====================================================================
-       RIGHT-SIDE SLIDE-OVER CART DRAWER
+       RIGHT-SIDE SLIDE-OVER CART DRAWER (With Upsell Carousel)
        ===================================================================== -->
   <div class="drawer-backdrop" id="cartBackdrop"></div>
   <aside class="cart-drawer" id="cartDrawer" aria-label="Your Order Cart">
@@ -424,6 +456,7 @@
 
     <div class="cd-body" id="cartItemsBody"></div>
 
+    <!-- Upsell Row -->
     <div class="cd-upsell" id="cartUpsellWrap">
       <h4>Pair It With</h4>
       <div class="cd-upsell-rail" id="cartUpsellRail"></div>
@@ -439,7 +472,7 @@
       <div class="cd-totals">
         <div class="cd-row"><span>Subtotal</span><strong id="cdSubtotal">Rs. 0</strong></div>
         <div class="cd-row" id="cdDiscountRow" style="display:none; color:var(--color-olive);">
-          <span>Discount (ASH15 &middot; 15%)</span><strong id="cdDiscount">- Rs. 0</strong>
+          <span>Discount (ASH15 · 15%)</span><strong id="cdDiscount">- Rs. 0</strong>
         </div>
         <div class="cd-row"><span>Delivery</span><strong id="cdDelivery">Free</strong></div>
         <div class="cd-row grand"><span>Grand Total</span><strong id="cdTotal">Rs. 0</strong></div>
@@ -455,7 +488,7 @@
   <!-- Toast Notification -->
   <div class="site-toast" id="siteToast" role="status" aria-live="polite"></div>
 
-  <script src="js/menu-data.js?v=6"></script>
-  <script src="js/main.js?v=6"></script>
+  <script src="js/menu-data.js?v=5"></script>
+  <script src="js/main.js?v=7"></script>
 </body>
 </html>

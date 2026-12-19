@@ -1,7 +1,7 @@
 /* ==========================================================================
-   ASH & BEANS — Storefront Ordering Logic
-   Split Hero Switcher, Sticky Names-Only Category Bar, Live Search,
-   Customization Modal, Inline Card Steppers & Cart Drawer
+   ASH & BEANS — Food-First Ordering Storefront Logic
+   Hero Carousel, Sticky Scroll-Spy, Animated Search, Split Product Modal,
+   Inline Card Steppers, Floating Bottom Cart Bar & Slide-Over Drawer
    ========================================================================== */
 
 (function () {
@@ -12,18 +12,9 @@
   const ADDONS = window.ASH_ADDONS || {};
   const UPSELL_IDS = window.ASH_UPSELL_IDS || [];
 
-  /* Minimal line-art doodles shown in resting category tabs (hidden when sticky!) */
-  const CAT_ICONS = {
-    combos: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
-    burgers: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a8 7 0 0 1 16 0Z"/><path d="M3 14c1.5 1 3-1 4.5 0s3-1 4.5 0 3-1 4.5 0 3-1 4.5 0"/><rect x="4" y="15.5" width="16" height="2.5" rx="1.2"/><path d="M5 18.5h14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2Z"/></svg>',
-    shawarmas: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4.5 19.5 15.5a2.8 2.8 0 0 1-4 4L4.5 8.5a2.8 2.8 0 0 1 4-4Z"/><path d="m9.5 13.5 4-4"/><path d="m12.5 16.5 4-4"/></svg>',
-    pastas: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13h16a8 8 0 0 1-16 0Z"/><path d="M6 13c1.5-2.5 4-2.5 5.5 0"/><path d="M12.5 13c1.5-2.5 4-2.5 5.5 0"/><path d="M8 21h8"/></svg>',
-    crispy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15.4 15.63a7.875 6 135 1 1 6.23-6.23 4.5 3.43 135 0 0-6.23 6.23Z"/><path d="m8.29 12.71-2.6 2.6a2.5 2.5 0 1 0-1.65 4.65A2.5 2.5 0 1 0 8.7 18.3l2.59-2.59"/></svg>',
-    coffee: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10h1.5a3 3 0 0 1 0 6H17"/><path d="M5 10h12v6a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5v-6Z"/><path d="M9 6.5c0-1.2 1-1.8 1-3"/><path d="M13 6.5c0-1.2 1-1.8 1-3"/></svg>'
-  };
-
   /* -------------------- State -------------------- */
   let cart = [];
+  let favorites = new Set();
   let searchQuery = '';
   let appliedDiscount = 0;
   let orderMode = 'Delivery';
@@ -32,20 +23,23 @@
   let heroTimer = null;
   let toastTimer = null;
 
+  // Product modal draft state
   let modalItem = null;
   let modalVariantIdx = 0;
   let modalAddons = new Set();
   let modalQty = 1;
 
   /* -------------------- DOM Refs -------------------- */
-  const menuNavSentinel = document.getElementById('menuNavSentinel');
-  const menuCommandBar = document.getElementById('menuCommandBar');
-  const menuCatRail = document.getElementById('menuCatRail');
+  const catThumbRail = document.getElementById('catThumbRail');
+  const stickyCatBar = document.getElementById('stickyCatBar');
+  const stickyCatTrack = document.getElementById('stickyCatTrack');
+  const explorerSection = document.getElementById('explorerSection');
   const menuSectionsWrap = document.getElementById('menuSectionsWrap');
   const menuSearchInput = document.getElementById('menuSearchInput');
   const menuSearchClear = document.getElementById('menuSearchClear');
-  const fabTopBtn = document.getElementById('fabTopBtn');
+  const floatingFabs = document.getElementById('floatingFabs');
 
+  // Header & Floating Cart
   const headerOrderModeLabel = document.getElementById('headerOrderModeLabel');
   const headerLocationLabel = document.getElementById('headerLocationLabel');
   const headerCartBadge = document.getElementById('headerCartBadge');
@@ -53,6 +47,7 @@
   const fcbCount = document.getElementById('fcbCount');
   const fcbTotal = document.getElementById('fcbTotal');
 
+  // Cart Drawer
   const cartDrawer = document.getElementById('cartDrawer');
   const cartBackdrop = document.getElementById('cartBackdrop');
   const cdCount = document.getElementById('cdCount');
@@ -67,12 +62,14 @@
   const couponInput = document.getElementById('couponInput');
   const couponMsg = document.getElementById('couponMsg');
 
+  // Location Modal
   const locationModal = document.getElementById('locationModal');
   const locModeTabs = document.querySelectorAll('.loc-mode-tab');
   const locDeliveryFields = document.getElementById('locDeliveryFields');
   const locBranchInfo = document.getElementById('locBranchInfo');
   const locAreaSelect = document.getElementById('locAreaSelect');
 
+  // Product Modal
   const productModal = document.getElementById('productModal');
   const pdMediaWrap = document.getElementById('pdMediaWrap');
   const pdImg = document.getElementById('pdImg');
@@ -90,6 +87,7 @@
   const pdQtyVal = document.getElementById('pdQtyVal');
   const pdAddBtnPrice = document.getElementById('pdAddBtnPrice');
 
+  // Toast
   const siteToast = document.getElementById('siteToast');
 
   /* -------------------- Helpers -------------------- */
@@ -118,16 +116,18 @@
 
   function hasPriceRange(item) {
     if (item.variants.length <= 1) return false;
-    return Math.max(...item.variants.map((v) => v.price)) > getMinPrice(item);
+    const min = getMinPrice(item);
+    const max = Math.max(...item.variants.map((v) => v.price));
+    return max > min;
   }
 
   function getSimpleCartQty(itemId) {
     return cart.filter((c) => c.id === itemId).reduce((s, c) => s + c.qty, 0);
   }
 
-  /* -------------------- Editorial Hero Switcher -------------------- */
+  /* -------------------- Hero Carousel -------------------- */
   const heroSlides = document.querySelectorAll('.hero-slide');
-  const heroDots = document.querySelectorAll('[data-hero-dot]');
+  const heroDots = document.querySelectorAll('.hero-dot');
 
   function goHero(idx) {
     activeHero = (idx + heroSlides.length) % heroSlides.length;
@@ -137,9 +137,17 @@
 
   function restartHeroTimer() {
     clearInterval(heroTimer);
-    heroTimer = setInterval(() => goHero(activeHero + 1), 6500);
+    heroTimer = setInterval(() => goHero(activeHero + 1), 6000);
   }
 
+  document.getElementById('heroPrev').addEventListener('click', () => {
+    goHero(activeHero - 1);
+    restartHeroTimer();
+  });
+  document.getElementById('heroNext').addEventListener('click', () => {
+    goHero(activeHero + 1);
+    restartHeroTimer();
+  });
   heroDots.forEach((dot) =>
     dot.addEventListener('click', () => {
       goHero(Number(dot.dataset.heroDot));
@@ -155,50 +163,111 @@
     });
   });
 
-  /* -------------------- Category Command Bar & Scroll-Spy -------------------- */
+  /* -------------------- Animated Search Placeholder -------------------- */
+  const searchHints = [
+    'Search for Beef Smash...',
+    'Search for Paris Stack...',
+    'Search for Laffa Wrap...',
+    'Search for Chicken Alfredo...',
+    'Search for Velvet Latte...',
+    'Search for Hot Wings...'
+  ];
+  let hintIdx = 0;
+  let charIdx = 0;
+  let deleting = false;
+
+  function tickPlaceholder() {
+    if (document.activeElement === menuSearchInput || menuSearchInput.value) {
+      setTimeout(tickPlaceholder, 1000);
+      return;
+    }
+    const target = searchHints[hintIdx];
+    charIdx += deleting ? -1 : 1;
+    menuSearchInput.setAttribute('placeholder', target.slice(0, charIdx) || 'Search menu...');
+    let delay = deleting ? 42 : 78;
+    if (!deleting && charIdx === target.length) {
+      deleting = true;
+      delay = 1600;
+    } else if (deleting && charIdx === 11) {
+      deleting = false;
+      hintIdx = (hintIdx + 1) % searchHints.length;
+      delay = 280;
+    }
+    setTimeout(tickPlaceholder, delay);
+  }
+  setTimeout(tickPlaceholder, 1200);
+
+  /* -------------------- Category Rails & Scroll-Spy -------------------- */
   function renderCategoryNavs() {
-    menuCatRail.innerHTML = CATEGORIES.map(
+    catThumbRail.innerHTML = CATEGORIES.map(
       (cat, idx) => `
-        <a href="#cat-${cat.id}" class="menu-cat-tab ${idx === 0 ? 'active' : ''}" data-cat-tab="${cat.id}">
-          ${CAT_ICONS[cat.id] || ''}
+        <a href="#cat-${cat.id}" class="cat-thumb-tile ${idx === 0 ? 'active' : ''}" data-cat-link="${cat.id}">
+          <span class="cat-thumb-img-wrap ${cat.isCover ? 'is-cover' : ''}">
+            <img src="${cat.thumb}" alt="${cat.name}" />
+          </span>
           <span>${cat.name}</span>
+        </a>
+      `
+    ).join('');
+
+    stickyCatTrack.innerHTML = CATEGORIES.map(
+      (cat, idx) => `
+        <a href="#cat-${cat.id}" class="sticky-cat-btn ${idx === 0 ? 'active' : ''}" data-sticky-cat="${cat.id}">
+          ${cat.name}
         </a>
       `
     ).join('');
   }
 
   function setActiveCategoryUI(catId) {
-    document.querySelectorAll('[data-cat-tab]').forEach((el) => {
-      const match = el.dataset.catTab === catId;
+    document.querySelectorAll('[data-cat-link]').forEach((el) => {
+      el.classList.toggle('active', el.dataset.catLink === catId);
+    });
+    document.querySelectorAll('[data-sticky-cat]').forEach((el) => {
+      const match = el.dataset.stickyCat === catId;
       el.classList.toggle('active', match);
-      if (match && menuCommandBar.classList.contains('is-stuck')) {
+      if (match && stickyCatBar.classList.contains('visible')) {
         el.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
       }
     });
   }
 
   function handleScroll() {
-    const sentinelTop = menuNavSentinel.getBoundingClientRect().top;
-    const stickyThreshold = window.innerWidth <= 768 ? 66 : 2;
-    menuCommandBar.classList.toggle('is-stuck', sentinelTop <= stickyThreshold);
-    fabTopBtn?.classList.toggle('show', window.scrollY > 420);
+    const railRect = catThumbRail.getBoundingClientRect();
+    const triggerY = window.innerWidth <= 768 ? 72 : 12;
+    const pastThumbnails = railRect.bottom <= triggerY;
+    stickyCatBar.classList.toggle('visible', pastThumbnails);
+    floatingFabs.classList.toggle('show', window.scrollY > 380);
 
+    // Lightweight scroll-spy across rendered category blocks
     const blocks = document.querySelectorAll('.menu-cat-block[data-cat-id]');
     let current = CATEGORIES[0]?.id;
     blocks.forEach((blk) => {
-      if (blk.getBoundingClientRect().top <= 165) current = blk.dataset.catId;
+      const top = blk.getBoundingClientRect().top;
+      if (top <= 165) current = blk.dataset.catId;
     });
     if (current) setActiveCategoryUI(current);
   }
 
   window.addEventListener('scroll', handleScroll, { passive: true });
-  fabTopBtn?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  function scrollToSearch() {
+    const y = document.getElementById('searchAnchor').getBoundingClientRect().top + window.scrollY - 90;
+    window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+    setTimeout(() => menuSearchInput.focus({ preventScroll: true }), 420);
+  }
+
+  document.getElementById('fabSearchBtn')?.addEventListener('click', scrollToSearch);
+  document.getElementById('fabTopBtn')?.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
 
   /* -------------------- Render Stacked Food Sections -------------------- */
   function buildFoodCardHTML(item) {
     const qty = getSimpleCartQty(item.id);
     const minPrice = getMinPrice(item);
     const showFrom = hasPriceRange(item);
+    const isFav = favorites.has(item.id);
     const tagHtml = item.tag
       ? `<span class="food-tag ${item.tagType === 'hot' ? 'is-hot' : item.tagType === 'save' ? 'is-save' : ''}">${item.tag}</span>`
       : '';
@@ -216,6 +285,9 @@
       <article class="food-card" data-open-item="${item.id}" tabindex="0" role="button" aria-label="Customize ${item.name}">
         <div class="food-card-media ${item.isCombo ? 'is-combo' : ''}">
           ${tagHtml}
+          <button type="button" class="food-fav-btn ${isFav ? 'is-fav' : ''}" data-fav-id="${item.id}" data-stop-open aria-label="Toggle favorite">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
           <img src="${item.image}" alt="${item.name}" />
         </div>
         <h3 class="food-title">${item.name}</h3>
@@ -256,13 +328,9 @@
       menuSectionsWrap.innerHTML = `
         <div class="menu-cat-block">
           <div class="container">
-            <div class="cat-chapter-head">
-              <div class="cat-chapter-left">
-                <div class="cat-chapter-titles">
-                  <h2>Search Results</h2>
-                  <span class="cat-chapter-tag">Matching &ldquo;${q.replace(/</g, '&lt;')}&rdquo;</span>
-                </div>
-              </div>
+            <div class="cat-block-head">
+              <h2>Search Results</h2>
+              <span class="cat-block-count">${matches.length} ${matches.length === 1 ? 'Item' : 'Items'}</span>
             </div>
             <div class="food-grid">
               ${matches.map(buildFoodCardHTML).join('')}
@@ -273,18 +341,14 @@
       return;
     }
 
-    menuSectionsWrap.innerHTML = CATEGORIES.map((cat, idx) => {
+    menuSectionsWrap.innerHTML = CATEGORIES.map((cat) => {
       const items = MENU.filter((m) => m.category === cat.id);
       const gridClass = cat.cols === 3 ? 'food-grid cols-3' : 'food-grid';
-      const chapterNum = String(idx + 1).padStart(2, '0');
       const inner = `
         <div class="cat-chapter-head">
-          <div class="cat-chapter-left">
-            <span class="cat-chapter-num" aria-hidden="true">${chapterNum}</span>
-            <div class="cat-chapter-titles">
-              <h2>${cat.title}</h2>
-              <span class="cat-chapter-tag">${cat.tagline || ''}</span>
-            </div>
+          <div class="cat-chapter-titles">
+            <h2>${cat.title}</h2>
+            <span class="cat-chapter-tag">${cat.tagline || ''}</span>
           </div>
           <div class="cat-chapter-art" aria-hidden="true">
             <img src="${cat.leftCutout}" alt="" class="cat-art-img cat-art-back" />
@@ -326,14 +390,29 @@
     menuSearchInput.focus();
   });
 
+  // Delegated card interactions
   menuSectionsWrap.addEventListener('click', (e) => {
+    const favBtn = e.target.closest('[data-fav-id]');
+    if (favBtn) {
+      e.stopPropagation();
+      const id = favBtn.dataset.favId;
+      if (favorites.has(id)) favorites.delete(id);
+      else favorites.add(id);
+      favBtn.classList.toggle('is-fav', favorites.has(id));
+      return;
+    }
+
     const addBtn = e.target.closest('[data-card-add]');
     if (addBtn) {
       e.stopPropagation();
       const item = getItemById(addBtn.dataset.cardAdd);
       if (!item) return;
-      if (item.variants.length > 1) openProductModal(item);
-      else addConfiguredToCart(item, 0, [], '', 1);
+      // Single-option items add instantaneously; multi-option open customization modal like Howdy/Hardee's
+      if (item.variants.length > 1) {
+        openProductModal(item);
+      } else {
+        addConfiguredToCart(item, 0, [], '', 1);
+      }
       return;
     }
 
@@ -404,6 +483,7 @@
       pdOldPrice.style.display = 'none';
     }
 
+    // Variants
     if (item.variants.length > 1) {
       pdVariantGroup.style.display = 'block';
       pdVariantHeading.textContent = item.variantHeading || 'Choose Option';
@@ -424,6 +504,7 @@
       pdVariantGroup.style.display = 'none';
     }
 
+    // Add-Ons
     const addonList = item.addonGroup ? ADDONS[item.addonGroup] || [] : [];
     if (addonList.length > 0) {
       pdAddonGroup.style.display = 'block';
