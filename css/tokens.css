@@ -1,0 +1,63 @@
+/* ==========================================================================
+   ASH & BEANS — Brand Identity Design Tokens
+   Derived from Reference Images (Logo, Menu, Sample Post 1 & 2)
+   ========================================================================== */
+
+:root {
+  /* Core Brand Colors */
+  --color-espresso: #1e1712;
+  --color-espresso-soft: #2b211a;
+  --color-mocha: #7a4d2e;
+  --color-mocha-dark: #5e381f;
+  --color-mocha-light: #966341;
+  --color-caramel: #d99b52;
+  --color-caramel-hover: #e5ab63;
+  --color-caramel-soft: #e6c39a;
+  --color-parchment: #f6ebdc;
+  --color-parchment-deep: #ebd9be;
+  --color-cream: #fcf9f4;
+  --color-white: #ffffff;
+
+  /* Supporting & Semantic Accents */
+  --color-olive: #5b6b38;
+  --color-olive-soft: #eef2e4;
+  --color-ash: #5c5852;
+  --color-ash-muted: #7a746c;
+  --color-kraft: #e3c7a3;
+  --color-ember: #c83223;
+  --color-ember-dark: #a62518;
+
+  /* Surfaces & Borders */
+  --surface-page: var(--color-white);
+  --surface-warm: var(--color-parchment);
+  --surface-subtle: var(--color-cream);
+  --surface-dark: var(--color-espresso);
+  --border-subtle: rgba(122, 77, 46, 0.14);
+  --border-strong: rgba(122, 77, 46, 0.28);
+
+  /* Typography */
+  --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-display: 'Oswald', 'Arial Narrow', sans-serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 32px;
+  --radius-pill: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 4px 14px rgba(30, 23, 18, 0.06);
+  --shadow-md: 0 12px 32px rgba(30, 23, 18, 0.10);
+  --shadow-lg: 0 22px 54px rgba(30, 23, 18, 0.16);
+  --shadow-caramel: 0 10px 26px rgba(217, 155, 82, 0.34);
+  --shadow-ember: 0 10px 26px rgba(200, 50, 35, 0.28);
+
+  /* Layout & Transitions */
+  --container-max: 1180px;
+  --header-height: 86px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 200ms var(--ease-out);
+  --transition-base: 320ms var(--ease-out);
+}

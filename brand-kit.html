@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ash &amp; Beans — Official Branding Kit &amp; Design System</title>
+  <meta name="description" content="Official Branding Kit for Ash & Beans (Rawalpindi): Color palette, typography system, circular emblem guidelines, voice, and UI components." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;0,900;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      color: var(--color-espresso);
+      background: var(--color-cream);
+      line-height: 1.6;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(100% - 2.5rem, var(--container-max));
+      margin-inline: auto;
+    }
+
+    /* Top Nav */
+    .bk-nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(252, 249, 244, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .bk-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 0;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .bk-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .bk-brand img {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      box-shadow: var(--shadow-sm);
+    }
+    .bk-brand-text strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      line-height: 1.1;
+    }
+    .bk-brand-text span {
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--color-mocha);
+    }
+    .bk-links {
+      display: flex;
+      align-items: center;
+      gap: 1.4rem;
+      flex-wrap: wrap;
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .bk-links a:hover { color: var(--color-ember); }
+    .bk-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--color-caramel);
+      color: var(--color-espresso);
+      font-family: var(--font-display);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.6rem 1.25rem;
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow-caramel);
+      transition: transform var(--transition-fast), background var(--transition-fast);
+    }
+    .bk-cta:hover {
+      transform: translateY(-2px);
+      background: var(--color-caramel-hover);
+    }
+
+    /* Hero */
+    .bk-hero {
+      background:
+        radial-gradient(circle at 82% 24%, rgba(217, 155, 82, 0.24), transparent 46%),
+        radial-gradient(circle at 12% 80%, rgba(91, 107, 56, 0.12), transparent 42%),
+        var(--color-espresso);
+      color: var(--color-white);
+      padding: 4.5rem 0 4rem;
+    }
+    .bk-hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+    .bk-eyebrow {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-caramel);
+      margin-bottom: 0.9rem;
+    }
+    .bk-hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.4rem, 4.5vw, 3.9rem);
+      line-height: 1.08;
+      margin-bottom: 1.15rem;
+    }
+    .bk-hero p {
+      color: rgba(252, 249, 244, 0.82);
+      max-width: 60ch;
+      font-size: 1.02rem;
+    }
+    .bk-meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.6rem;
+    }
+    .bk-pill {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(217, 155, 82, 0.32);
+      padding: 0.45rem 0.95rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      color: var(--color-parchment);
+    }
+    .bk-hero-seal {
+      display: grid;
+      place-items: center;
+    }
+    .bk-hero-seal img {
+      width: 230px;
+      height: 230px;
+      border-radius: 50%;
+      border: 4px solid rgba(217, 155, 82, 0.55);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Sections */
+    .bk-section {
+      padding: 4.25rem 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .bk-section.warm { background: var(--color-parchment); }
+    .bk-section-head {
+      margin-bottom: 2.25rem;
+    }
+    .bk-section-head .eyebrow {
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-ember);
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+    .bk-section-head h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      line-height: 1.15;
+      margin-bottom: 0.5rem;
+    }
+    .bk-section-head p {
+      color: var(--color-ash);
+      max-width: 66ch;
+    }
+
+    /* Color Swatches */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.25rem;
+    }
+    .swatch {
+      background: var(--color-white);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+    }
+    .swatch:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+    .swatch-color {
+      height: 120px;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 0.8rem 0.9rem;
+    }
+    .swatch-tag {
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--color-espresso);
+    }
+    .swatch-body {
+      padding: 1rem;
+    }
+    .swatch-body h3 {
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      margin-bottom: 0.15rem;
+    }
+    .swatch-code {
+      font-family: monospace;
+      font-size: 0.85rem;
+      color: var(--color-mocha);
+      font-weight: 700;
+    }
+    .swatch-note {
+      font-size: 0.82rem;
+      color: var(--color-ash);
+      margin-top: 0.45rem;
+    }
+
+    /* Typography */
+    .type-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .type-card {
+      background: var(--color-white);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .type-role {
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--color-olive);
+      margin-bottom: 0.75rem;
+    }
+    .type-sample-serif {
+      font-family: var(--font-serif);
+      font-size: 2.35rem;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 0.75rem;
+    }
+    .type-sample-display {
+      font-family: var(--font-display);
+      font-size: 2.35rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      line-height: 1.1;
+      margin-bottom: 0.75rem;
+    }
+    .type-sample-sans {
+      font-family: var(--font-sans);
+      font-size: 2.05rem;
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 0.75rem;
+    }
+    .type-meta {
+      font-size: 0.88rem;
+      color: var(--color-ash);
+    }
+
+    /* Logo Applications */
+    .logo-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+    }
+    .logo-box {
+      border-radius: var(--radius-md);
+      padding: 2rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.9rem;
+      text-align: center;
+      border: 1px solid var(--border-subtle);
+    }
+    .logo-box img {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+    }
+    .logo-box span {
+      font-family: var(--font-display);
+      font-size: 0.76rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .logo-box.light { background: var(--color-white); color: var(--color-espresso); }
+    .logo-box.parchment { background: var(--color-parchment); color: var(--color-espresso); }
+    .logo-box.mocha { background: var(--color-mocha); color: var(--color-white); }
+    .logo-box.espresso { background: var(--color-espresso); color: var(--color-parchment); }
+    .logo-box.espresso img, .logo-box.mocha img {
+      border: 3px solid rgba(217, 155, 82, 0.55);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Reference Gallery */
+    .ref-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+    }
+    .ref-card {
+      background: var(--color-white);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-sm);
+    }
+    .ref-card img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: contain;
+      padding: 0.55rem;
+      background: var(--color-parchment);
+    }
+    .ref-card figcaption {
+      padding: 0.85rem 1rem;
+      font-size: 0.85rem;
+      color: var(--color-ash);
+    }
+    .ref-card figcaption strong {
+      display: block;
+      color: var(--color-espresso);
+      margin-bottom: 0.15rem;
+    }
+
+    /* UI Kit Components */
+    .ui-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+    .btn-demo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.8rem 1.65rem;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 600;
+      border: 2px solid transparent;
+    }
+    .btn-caramel { background: var(--color-caramel); color: var(--color-espresso); }
+    .btn-mocha { background: var(--color-mocha); color: var(--color-white); }
+    .btn-ember { background: var(--color-ember); color: var(--color-white); }
+    .btn-outline { background: transparent; border-color: var(--color-mocha); color: var(--color-mocha); }
+    .badge-olive {
+      background: var(--color-olive-soft);
+      color: var(--color-olive);
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.85rem;
+      border-radius: var(--radius-pill);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background: var(--color-espresso);
+      color: var(--color-parchment);
+      padding: 0.75rem 1.2rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.85rem;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all var(--transition-fast);
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 960px) {
+      .bk-hero-grid, .type-grid { grid-template-columns: 1fr; }
+      .logo-grid, .ref-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .logo-grid, .ref-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="bk-nav">
+    <div class="container bk-nav-inner">
+      <a href="index.html" class="bk-brand">
+        <img src="assets/images/logo-emblem.png" alt="Ash & Beans Circular Emblem" />
+        <div class="bk-brand-text">
+          <strong>Ash &amp; Beans</strong>
+          <span>Brand Identity Kit</span>
+        </div>
+      </a>
+      <nav class="bk-links" aria-label="Brand Kit Sections">
+        <a href="#colors">Colors</a>
+        <a href="#typography">Typography</a>
+        <a href="#logos">Emblem</a>
+        <a href="#references">Source Assets</a>
+        <a href="#components">UI System</a>
+      </nav>
+      <a href="index.html" class="bk-cta">View Landing Page &rarr;</a>
+    </div>
+  </header>
+
+  <section class="bk-hero">
+    <div class="container bk-hero-grid">
+      <div>
+        <span class="bk-eyebrow">Official Brand Guidelines &middot; 2026</span>
+        <h1>Ash &amp; Beans Visual Identity &amp; Design System</h1>
+        <p>Crafted directly from Ash &amp; Beans' emblem, printed parchment menu, and café creative posts. This branding kit defines the exact roasted-espresso, toasted-mocha, caramel-latte, olive-leaf, and ember-red design system powering the website and print touchpoints.</p>
+        <div class="bk-meta-strip">
+          <span class="bk-pill">Shop #6 Bhatti Arcade, Tulsa Road Lalazar, Rawalpindi</span>
+          <span class="bk-pill">Hotline: 051-5122164</span>
+          <span class="bk-pill">Coffee &middot; Burgers &middot; Shawarmas &middot; Pastas</span>
+        </div>
+      </div>
+      <div class="bk-hero-seal">
+        <img src="assets/images/logo-emblem.png" alt="Ash & Beans Coffee, Tea & Tobacco Emblem" />
+      </div>
+    </div>
+  </section>
+
+  <section id="colors" class="bk-section">
+    <div class="container">
+      <div class="bk-section-head">
+        <span class="eyebrow">01 / Color Architecture</span>
+        <h2>Brand Color Palette</h2>
+        <p>Click any swatch to copy its HEX code. Every color is sampled directly from Ash &amp; Beans' reference collateral and calibrated for accessible web contrast.</p>
+      </div>
+      <div class="swatch-grid">
+        <div class="swatch" data-hex="#1E1712">
+          <div class="swatch-color" style="background:#1E1712;"><span class="swatch-tag">Primary Dark</span></div>
+          <div class="swatch-body"><h3>Deep Espresso</h3><span class="swatch-code">#1E1712</span><p class="swatch-note">Primary ink, footer ground, chalkboard discount banner, dark surfaces.</p></div>
+        </div>
+        <div class="swatch" data-hex="#7A4D2E">
+          <div class="swatch-color" style="background:#7A4D2E;"><span class="swatch-tag">Signature Mocha</span></div>
+          <div class="swatch-body"><h3>Roasted Mocha</h3><span class="swatch-code">#7A4D2E</span><p class="swatch-note">Sampled from "Where Are We?" leather backdrop; curved category cards &amp; CTA banner.</p></div>
+        </div>
+        <div class="swatch" data-hex="#D99B52">
+          <div class="swatch-color" style="background:#D99B52;"><span class="swatch-tag">Primary CTA</span></div>
+          <div class="swatch-body"><h3>Caramel Latte Gold</h3><span class="swatch-code">#D99B52</span><p class="swatch-note">From "Best Coffee In Town" kraft warmth; primary CTAs, active tabs, badges.</p></div>
+        </div>
+        <div class="swatch" data-hex="#F6EBDC">
+          <div class="swatch-color" style="background:#F6EBDC;"><span class="swatch-tag">Warm Ground</span></div>
+          <div class="swatch-body"><h3>Warm Parchment</h3><span class="swatch-code">#F6EBDC</span><p class="swatch-note">Heritage menu paper tone; Hero canvas, sticky header, card hover surface.</p></div>
+        </div>
+        <div class="swatch" data-hex="#5B6B38">
+          <div class="swatch-color" style="background:#5B6B38;"><span class="swatch-tag">Botanical</span></div>
+          <div class="swatch-body"><h3>Coffee Leaf Olive</h3><span class="swatch-code">#5B6B38</span><p class="swatch-note">Directly from the logo leaves; fresh/halal indicators and organic accents.</p></div>
+        </div>
+        <div class="swatch" data-hex="#C83223">
+          <div class="swatch-color" style="background:#C83223;"><span class="swatch-tag">Energy Accent</span></div>
+          <div class="swatch-body"><h3>Ember Pin Red</h3><span class="swatch-code">#C83223</span><p class="swatch-note">From the location pin; promo ribbons, prices, cart badge &amp; hot tags.</p></div>
+        </div>
+        <div class="swatch" data-hex="#5C5852">
+          <div class="swatch-color" style="background:#5C5852;"><span class="swatch-tag">Neutral Ink</span></div>
+          <div class="swatch-body"><h3>Ash Slate</h3><span class="swatch-code">#5C5852</span><p class="swatch-note">From logo rings &amp; steaming cup; secondary copy, borders &amp; sketch line-art.</p></div>
+        </div>
+        <div class="swatch" data-hex="#FCF9F4">
+          <div class="swatch-color" style="background:#FCF9F4; border-bottom:1px solid #eee;"><span class="swatch-tag">Light Canvas</span></div>
+          <div class="swatch-body"><h3>Cream Canvas</h3><span class="swatch-code">#FCF9F4</span><p class="swatch-note">Soft airy section background balancing parchment and white product cards.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="typography" class="bk-section warm">
+    <div class="container">
+      <div class="bk-section-head">
+        <span class="eyebrow">02 / Typography</span>
+        <h2>Editorial &amp; Menu Type Hierarchy</h2>
+        <p>Unites the editorial serif of the brand's social creatives with the bold condensed punch of the printed menu and a modern, highly legible UI sans-serif.</p>
+      </div>
+      <div class="type-grid">
+        <article class="type-card">
+          <div class="type-role">Display &amp; Headlines</div>
+          <div class="type-sample-serif">Best Coffee In Town</div>
+          <p class="type-meta"><strong>Playfair Display (700–900 + Italic)</strong><br/>Used for hero display titles, section headings, editorial quotes, and story statements.</p>
+        </article>
+        <article class="type-card">
+          <div class="type-role">Menu, Prices &amp; Badges</div>
+          <div class="type-sample-display">OUR MENU · RS. 549</div>
+          <p class="type-meta"><strong>Oswald (500–700 Uppercase)</strong><br/>Used for eyebrow tags, navigation links, menu prices, offer stamps, and stat counters.</p>
+        </article>
+        <article class="type-card">
+          <div class="type-role">Body &amp; Interface UI</div>
+          <div class="type-sample-sans">Freshly Smashed Daily</div>
+          <p class="type-meta"><strong>Plus Jakarta Sans (400–700)</strong><br/>Used for ingredient descriptions, variant selectors, cart drawer, and contact info.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="logos" class="bk-section">
+    <div class="container">
+      <div class="bk-section-head">
+        <span class="eyebrow">03 / Brand Seal</span>
+        <h2>Circular Emblem Usage</h2>
+        <p>The vintage coffee-leaf seal is prepared as a transparent circular PNG for seamless placement across light parchment, pure white, roasted mocha, and deep espresso surfaces.</p>
+      </div>
+      <div class="logo-grid">
+        <div class="logo-box light"><img src="assets/images/logo-emblem.png" alt="Logo on White" /><span>On Pure White</span></div>
+        <div class="logo-box parchment"><img src="assets/images/logo-emblem.png" alt="Logo on Parchment" /><span>On Warm Parchment</span></div>
+        <div class="logo-box mocha"><img src="assets/images/logo-emblem.png" alt="Logo on Mocha" /><span>On Roasted Mocha</span></div>
+        <div class="logo-box espresso"><img src="assets/images/logo-emblem.png" alt="Logo on Espresso" /><span>On Deep Espresso</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="references" class="bk-section warm">
+    <div class="container">
+      <div class="bk-section-head">
+        <span class="eyebrow">04 / Source Collateral</span>
+        <h2>Reference Assets Analyzed</h2>
+        <p>Original Ash &amp; Beans brand artifacts used to derive every palette swatch, menu item, price, and typography choice.</p>
+      </div>
+      <div class="ref-grid">
+        <figure class="ref-card">
+          <img src="assets/reference/logo-original.jpg" alt="Original Ash & Beans Logo" />
+          <figcaption><strong>Logo Emblem</strong>Circular ash-charcoal seal, roasted beans &amp; olive leaves.</figcaption>
+        </figure>
+        <figure class="ref-card">
+          <img src="assets/reference/menu-original.jpg" alt="Original Printed Menu" />
+          <figcaption><strong>Printed Menu</strong>Full burger, shawarma, crispy corner &amp; beverage pricing in PKR.</figcaption>
+        </figure>
+        <figure class="ref-card">
+          <img src="assets/reference/sample-post-1.jpg" alt="Coffee Social Post" />
+          <figcaption><strong>Coffee Creative</strong>Toasted kraft caramel palette &amp; serif wordmark style.</figcaption>
+        </figure>
+        <figure class="ref-card">
+          <img src="assets/reference/sample-post-2.jpg" alt="Location Social Post" />
+          <figcaption><strong>Location Creative</strong>Roasted mocha texture, Lalazar address, phone &amp; ember red pin.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="components" class="bk-section">
+    <div class="container">
+      <div class="bk-section-head">
+        <span class="eyebrow">05 / UI Primitives</span>
+        <h2>Buttons, Badges &amp; Interactive Tokens</h2>
+        <p>Rounded pill geometry and high-contrast color accents bridge the Panpie restaurant architecture with Ash &amp; Beans' artisanal warmth.</p>
+      </div>
+      <div class="ui-row">
+        <span class="btn-demo btn-caramel">Order Now &rarr;</span>
+        <span class="btn-demo btn-mocha">Explore Menu &rarr;</span>
+        <span class="btn-demo btn-ember">Add To Cart</span>
+        <span class="btn-demo btn-outline">Know More</span>
+        <span class="badge-olive">100% Fresh &amp; Halal</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Copied HEX color!</div>
+  <script>
+    const toast = document.getElementById('toast');
+    let timer;
+    document.querySelectorAll('.swatch').forEach((el) => {
+      el.addEventListener('click', () => {
+        const hex = el.dataset.hex;
+        navigator.clipboard?.writeText(hex).catch(() => {});
+        toast.textContent = `Copied ${hex} to clipboard`;
+        toast.classList.add('show');
+        clearTimeout(timer);
+        timer = setTimeout(() => toast.classList.remove('show'), 2000);
+      });
+    });
+  </script>
+</body>
+</html>
