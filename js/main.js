@@ -233,9 +233,10 @@
   }
 
   function handleScroll() {
-    const rect = explorerSection.getBoundingClientRect();
-    const pastExplorer = rect.bottom < 70;
-    stickyCatBar.classList.toggle('visible', pastExplorer);
+    const railRect = catThumbRail.getBoundingClientRect();
+    const triggerY = window.innerWidth <= 768 ? 72 : 12;
+    const pastThumbnails = railRect.bottom <= triggerY;
+    stickyCatBar.classList.toggle('visible', pastThumbnails);
     floatingFabs.classList.toggle('show', window.scrollY > 380);
 
     // Lightweight scroll-spy across rendered category blocks

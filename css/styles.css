@@ -252,7 +252,7 @@ ul {
 }
 
 /* ==========================================================================
-   2. Sticky Scroll-Spy Category Bar
+   2. Sticky Scroll-Spy Category Bar (Roasted Mocha Names-Only Morph on Scroll)
    ========================================================================== */
 
 .sticky-cat-bar {
@@ -261,14 +261,14 @@ ul {
   left: 0;
   right: 0;
   z-index: 75;
-  background: rgba(24, 17, 13, 0.96);
+  background: rgba(78, 44, 23, 0.97);
   backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(217, 155, 82, 0.26);
-  box-shadow: 0 8px 24px rgba(18, 12, 9, 0.22);
+  border-bottom: 1.5px solid rgba(217, 155, 82, 0.34);
+  box-shadow: 0 10px 26px rgba(24, 15, 9, 0.24);
   transform: translateY(-110%);
   opacity: 0;
   pointer-events: none;
-  transition: transform 240ms var(--ease-out), opacity 200ms ease;
+  transition: transform 220ms var(--ease-out), opacity 180ms ease;
 }
 
 .sticky-cat-bar.visible {
@@ -280,11 +280,12 @@ ul {
 .sticky-cat-track {
   display: flex;
   align-items: center;
-  gap: 0.35rem;
+  justify-content: center;
+  gap: 0.6rem;
   overflow-x: auto;
   scrollbar-width: none;
   -ms-overflow-style: none;
-  padding: 0.55rem 0;
+  padding: 0.65rem 0;
 }
 
 .sticky-cat-track::-webkit-scrollbar {
@@ -294,24 +295,29 @@ ul {
 .sticky-cat-btn {
   flex-shrink: 0;
   font-family: var(--font-display);
-  font-size: 0.84rem;
+  font-size: 0.85rem;
   font-weight: 600;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: rgba(246, 235, 220, 0.82);
-  padding: 0.45rem 0.95rem;
-  border-bottom: 2px solid transparent;
-  transition: color var(--transition-fast), border-color var(--transition-fast);
+  color: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1.5px solid transparent;
+  border-radius: 10px;
+  padding: 0.48rem 1.05rem;
+  transition: color var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast);
   white-space: nowrap;
 }
 
 .sticky-cat-btn:hover {
-  color: var(--color-caramel);
+  color: var(--color-white);
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(217, 155, 82, 0.45);
 }
 
 .sticky-cat-btn.active {
   color: var(--color-caramel);
-  border-bottom-color: var(--color-caramel);
+  background: rgba(255, 255, 255, 0.16);
+  border-color: var(--color-caramel);
 }
 
 /* ==========================================================================
@@ -2208,12 +2214,14 @@ body.has-cart .site-toast {
     top: 64px;
   }
   .sticky-cat-track {
-    padding: 0.48rem 0;
-    gap: 0.25rem;
+    justify-content: flex-start;
+    padding: 0.5rem 0;
+    gap: 0.45rem;
   }
   .sticky-cat-btn {
     font-size: 0.78rem;
-    padding: 0.4rem 0.75rem;
+    padding: 0.4rem 0.82rem;
+    border-radius: 9px;
   }
   .menu-cat-block {
     scroll-margin-top: 114px;
