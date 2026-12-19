@@ -345,9 +345,19 @@
       const items = MENU.filter((m) => m.category === cat.id);
       const gridClass = cat.cols === 3 ? 'food-grid cols-3' : 'food-grid';
       const inner = `
-        <div class="cat-block-head">
-          <h2>${cat.title}</h2>
-          <span class="cat-block-count">${items.length} Items</span>
+        <div class="cat-banner-head">
+          <div class="cat-banner-stage">
+            <img src="${cat.leftCutout}" alt="" class="cat-cutout cat-cutout-left" aria-hidden="true" />
+            <div class="cat-banner-core">
+              <h2>${cat.displayTitle || cat.title}</h2>
+              <div class="cat-banner-ribbon">
+                <span>${cat.tagline || ''}</span>
+                <span class="cat-banner-sep" aria-hidden="true">&middot;</span>
+                <span>${items.length} Items</span>
+              </div>
+            </div>
+            <img src="${cat.rightCutout}" alt="" class="cat-cutout cat-cutout-right" aria-hidden="true" />
+          </div>
         </div>
         <div class="${gridClass}">
           ${items.map(buildFoodCardHTML).join('')}
